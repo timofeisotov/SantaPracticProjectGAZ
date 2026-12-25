@@ -98,11 +98,13 @@ public class SantasScripts : MonoBehaviour
  AnimateSanta();
  }
 
- if (Input.GetKeyDown(KeyCode.Alpha1))
- {
- Task1_ChargeSleigh(7, 21);
- AnimateSanta();
- }
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            int randomStart = Random.Range(1, 15);
+            int randomEnd = Random.Range(randomStart + 4, 31);
+            Task1_ChargeSleigh(randomStart, randomEnd);
+            AnimateSanta();
+        }
 
  if (Input.GetKeyDown(KeyCode.Alpha2))
  {
@@ -125,7 +127,7 @@ public class SantasScripts : MonoBehaviour
  dialogueText.text =
  $"Хо-хо-хо! Добро пожаловать на мою фабрику подарков!\n" +
  $"Мои суперспособности:\n" +
- $"[1] — Зарядить сани (сумма четных от 7 до 21)\n" +
+ $"[1] — Зарядить сани (сумма четных в случайном диапазоне)\n" +
  $"[2] — Подсветить и сложить все четные подарки\n" +
  $"[3] — Найти подарок №{targetGift}\n" +
  $"[Пробел] — Новые подарки | [H] — Повторить правила";
@@ -178,19 +180,25 @@ public class SantasScripts : MonoBehaviour
  {
  ResetVisuals();
  int sum = 0;
+        int evenCount = 0;
  for (int i = start; i <= end; i++)
  {
  if (i % 2 == 0)
  {
  sum += i;
- }
- }
+                if (evenCount < giftImages.Length && giftImages[evenCount] != null)
+                {
+                    giftImages[evenCount].color = Color.cyan;
+                }
+                evenCount++;
+            }
+        }
 
- if (dialogueText != null)
- dialogueText.text = $"Сани заряжены! Сумма четных чисел от {start} до {end} = {sum}.";
- }
+        if (dialogueText != null)
+            dialogueText.text = $"Сани заряжены! Сумма четных чисел от {start} до {end} = {sum} (нашли {evenCount} чётн.).";
+    }
 
- public void Task2_CountEvenGifts(int[] arr)
+    public void Task2_CountEvenGifts(int[] arr)
  {
  ResetVisuals();
  int evenSum = 0;
